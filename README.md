@@ -78,14 +78,6 @@ Messages are sent to the configured provider when you use AI chat. An attached s
 
 The endpoint has input limits, timeouts, same-origin browser checks, and best-effort burst/concurrency limits per running instance. These are not authentication or a global spending cap; use Vercel Firewall limits and provider project quotas/budgets for a wider public launch. There is no database or persistent chat history.
 
-## Upstream attribution
-
-The original [VooDo](https://github.com/VooDo-AI/VooDo/tree/d1a90d28a31abb285292c9fff9342ee0fa226fb7) supplied the solution seeds, screenshot/action loop design, tool protocol, input guards, and the Windows executor in `voodo/`. The executor is vendored from that pinned revision with its security import adapted. Orvyn adds the local run/approval state machine, installed-app inventory, normalized coordinates, and stateless Gemini planner. The original BSD 3-Clause copyright and license are in **LICENSE-VOODO.txt**.
-
-The frontend adapts the supplied GlassyDashboard component and its background photo. [Photo by GoodLifeConstruction](https://unsplash.com/photos/e0oJLc5FYsg)
-
-The Manrope font license and notices for the bundled libraries are in **FRONTEND-NOTICES.txt**.
-
 ## Deploy the hosted workspace
 
 For a Git-based Vercel deployment, set the project's Root Directory to `hosted`. This directory includes the prebuilt website, Python API functions, and Windows companion download. Set your provider key in the Vercel project's environment variables as described above.
