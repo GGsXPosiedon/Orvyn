@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.control-venv/
+.desktop-venv/
+/build/
+node_modules/
+frontend/dist/
+.vercel/
+.env
+.env.*
+!.env.example
