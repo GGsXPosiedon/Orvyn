@@ -1,0 +1,205 @@
+[
+  {
+    "id": "sound",
+    "category": "Sound",
+    "terms": [
+      "headphones",
+      "headphone",
+      "speaker",
+      "speakers",
+      "audio",
+      "sound",
+      "volume",
+      "muted",
+      "mute",
+      "no audio",
+      "wrong output"
+    ],
+    "source_summary": "Audio is not playing through speakers or headphones.",
+    "prompt": "My sound is coming from the wrong device.",
+    "diagnosis": "Windows may still be sending audio to a different output. Let\u2019s select the device you want to hear and run a quick test.",
+    "steps": [
+      {
+        "title": "Open Sound settings",
+        "instruction": "In Windows, go to Settings \u2192 System \u2192 Sound.",
+        "target": "Sound"
+      },
+      {
+        "title": "Choose your output",
+        "instruction": "Under Output, select the speakers or headphones you want to use.",
+        "target": "Output"
+      },
+      {
+        "title": "Play a test sound",
+        "instruction": "Open your selected device and choose Test. Check its volume if you still hear nothing.",
+        "target": "Test"
+      }
+    ]
+  },
+  {
+    "id": "network",
+    "category": "Wi-Fi",
+    "terms": [
+      "wifi",
+      "wi fi",
+      "wi-fi",
+      "network",
+      "internet",
+      "offline wifi",
+      "connection",
+      "connectivity",
+      "wireless",
+      "no internet"
+    ],
+    "source_summary": "WiFi is disconnected or showing 'no internet'.",
+    "prompt": "My Wi-Fi says no internet.",
+    "diagnosis": "Check whether Windows is connected to the expected network, then verify that the connection works outside Settings.",
+    "steps": [
+      {
+        "title": "Open Wi-Fi settings",
+        "instruction": "Go to Settings \u2192 Network & internet \u2192 Wi-Fi.",
+        "target": "Wi-Fi"
+      },
+      {
+        "title": "Check the network",
+        "instruction": "Make sure Wi-Fi is on and select your usual network under Show available networks.",
+        "target": "Available networks"
+      },
+      {
+        "title": "Check the connection",
+        "instruction": "Open a familiar website. If it also fails on another device, check your router or provider.",
+        "target": "Connection"
+      }
+    ]
+  },
+  {
+    "id": "printer",
+    "category": "Printer",
+    "terms": [
+      "printer",
+      "printers",
+      "print",
+      "printing",
+      "print queue",
+      "spooler"
+    ],
+    "source_summary": "Printer is not printing or shows offline.",
+    "prompt": "My printer is showing offline.",
+    "diagnosis": "Check that the printer is reachable and whether a stalled job is blocking the queue.",
+    "steps": [
+      {
+        "title": "Open printer settings",
+        "instruction": "Go to Settings \u2192 Bluetooth & devices \u2192 Printers & scanners.",
+        "target": "Printers & scanners"
+      },
+      {
+        "title": "Check the queue",
+        "instruction": "Select your printer and choose Open print queue to inspect the job status.",
+        "target": "Print queue"
+      },
+      {
+        "title": "Try one page",
+        "instruction": "After confirming the printer is online, print a test page from Printer properties.",
+        "target": "Test page"
+      }
+    ]
+  },
+  {
+    "id": "bluetooth",
+    "category": "Bluetooth",
+    "terms": [
+      "bluetooth",
+      "pair",
+      "pairing",
+      "wireless mouse",
+      "wireless headphones"
+    ],
+    "source_summary": "Bluetooth device won't pair or keeps disconnecting.",
+    "prompt": "My Bluetooth mouse won\u2019t pair.",
+    "diagnosis": "Start with the Bluetooth page and check whether your device is discoverable.",
+    "steps": [
+      {
+        "title": "Open Bluetooth settings",
+        "instruction": "Go to Settings \u2192 Bluetooth & devices.",
+        "target": "Bluetooth & devices"
+      },
+      {
+        "title": "Put the device in pairing mode",
+        "instruction": "Use the device\u2019s pairing button and check that it has enough charge.",
+        "target": "Pairing mode"
+      },
+      {
+        "title": "Connect the device",
+        "instruction": "Choose Add device \u2192 Bluetooth and pick your device when it appears.",
+        "target": "Add device"
+      }
+    ]
+  },
+  {
+    "id": "display",
+    "category": "Display",
+    "terms": [
+      "display",
+      "screen",
+      "scaling",
+      "scale",
+      "resolution",
+      "monitor",
+      "too small",
+      "too big"
+    ],
+    "source_summary": "Display resolution looks wrong or scaling is too small/large.",
+    "prompt": "Everything on my screen looks too small.",
+    "diagnosis": "Check which display Windows is configuring before you adjust its scale.",
+    "steps": [
+      {
+        "title": "Open Display settings",
+        "instruction": "Go to Settings \u2192 System \u2192 Display.",
+        "target": "Display"
+      },
+      {
+        "title": "Check the selected screen",
+        "instruction": "Select the display you want to adjust. Use Identify if you have more than one.",
+        "target": "Identify"
+      },
+      {
+        "title": "Set the scale",
+        "instruction": "Under Scale & layout, try the recommended Scale setting first.",
+        "target": "Scale"
+      }
+    ]
+  },
+  {
+    "id": "storage",
+    "category": "Storage",
+    "terms": [
+      "storage",
+      "disk",
+      "space",
+      "drive",
+      "nearly full",
+      "low disk",
+      "disk space"
+    ],
+    "source_summary": "Want to free up disk space \u2014 drive is nearly full.",
+    "prompt": "My PC is running out of storage.",
+    "diagnosis": "The Storage page shows which files and apps are using space. Inspect the categories before choosing what to remove.",
+    "steps": [
+      {
+        "title": "Open Storage settings",
+        "instruction": "Go to Settings \u2192 System \u2192 Storage.",
+        "target": "Storage"
+      },
+      {
+        "title": "Review the largest categories",
+        "instruction": "Compare Installed apps and Temporary files to find what is using the most space.",
+        "target": "Storage usage"
+      },
+      {
+        "title": "Review cleanup suggestions",
+        "instruction": "Open Cleanup recommendations and read the selected items before removing any files.",
+        "target": "Cleanup recommendations"
+      }
+    ]
+  }
+]
