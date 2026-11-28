@@ -1,0 +1,3 @@
+Copyright (c) 2026, Shubham Swami, Sarthak Chuarasia
+
+This notice covers Orvyn-specific modifications. The VooDo code distributed with Orvyn carries the copyright and license in LICENSE-VOODO.txt.

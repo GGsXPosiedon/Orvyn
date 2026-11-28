@@ -14,7 +14,7 @@ import PyInstaller.__main__
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "build" / "windows"
 APP = OUTPUT / "Orvyn"
-LICENSES = ("LICENSE-VOODO.txt", "FRONTEND-NOTICES.txt")
+NOTICES = ("LICENSE-VOODO.txt", "FRONTEND-NOTICES.txt", "NOTICE-ORVYN.txt")
 
 
 def make_icon(path):
@@ -69,13 +69,13 @@ def build():
         "--hidden-import=voodo.computer", "--hidden-import=desktop_cloud", "--exclude-module=pytest",
         "--exclude-module=tkinter", "--exclude-module=IPython", "--exclude-module=matplotlib",
     ]
-    for name in ("static", "playbooks.json", *LICENSES):
+    for name in ("static", "playbooks.json", *NOTICES):
         source = ROOT / name
         target = name if source.is_dir() else "."
         options.extend(["--add-data", f"{source}{os.pathsep}{target}"])
     PyInstaller.__main__.run(options)
 
-    for name in LICENSES:
+    for name in NOTICES:
         shutil.copy2(ROOT / name, APP / name)
     write_notices()
     portable = OUTPUT / "Orvyn-Portable.zip"
@@ -95,7 +95,7 @@ def build():
     subprocess.run(csc + ["/define:UNINSTALLER", f"/out:{uninstaller}", str(setup_source)], check=True)
     subprocess.run(csc + [
         f"/out:{installer}", f"/resource:{portable},payload.zip", f"/resource:{uninstaller},Uninstall.exe",
-        *(f"/resource:{ROOT / name},{name}" for name in LICENSES), str(setup_source),
+        *(f"/resource:{ROOT / name},{name}" for name in NOTICES), str(setup_source),
     ], check=True)
 
 
