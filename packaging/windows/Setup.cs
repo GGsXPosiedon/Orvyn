@@ -145,6 +145,8 @@ internal static class Setup {
 
 #if !UNINSTALLER
     static void Extract(string folder) {
+        string manifest = Path.Combine(folder, "installed-files.txt");
+        string[] previous = File.Exists(manifest) ? File.ReadAllLines(manifest) : new string[0];
         var files = new List<string>();
         using (Stream resource = Assembly.GetExecutingAssembly().GetManifestResourceStream("payload.zip"))
         using (var zip = new ZipArchive(resource, ZipArchiveMode.Read)) {
@@ -157,7 +159,12 @@ internal static class Setup {
         }
         using (Stream input = Assembly.GetExecutingAssembly().GetManifestResourceStream("Uninstall.exe"))
             WritePayload(input, Path.Combine(folder, "Uninstall Orvyn.exe"));
-        File.WriteAllLines(Path.Combine(folder, "installed-files.txt"), files);
+        var installed = new HashSet<string>(files.Select(name => SafePath(folder, name)), StringComparer.OrdinalIgnoreCase);
+        foreach (string name in previous.Where(name => !string.IsNullOrWhiteSpace(name))) {
+            string oldFile = SafePath(folder, name);
+            if (!installed.Contains(oldFile) && File.Exists(oldFile)) File.Delete(oldFile);
+        }
+        File.WriteAllLines(manifest, files);
     }
 
     static void WritePayload(Stream input, string output) {

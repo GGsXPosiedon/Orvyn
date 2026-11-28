@@ -8,6 +8,7 @@ import sys
 import threading
 
 from orvyn import SupportServer
+from windows_input import configure_dpi
 
 APP_VERSION = "0.2.0"
 
@@ -69,6 +70,7 @@ def main():
     args = parser.parse_args()
     if sys.platform != "win32":
         raise RuntimeError("Orvyn Desktop requires Windows 10 or newer.")
+    configure_dpi()
     if args.smoke_report:
         from urllib.request import ProxyHandler, build_opener
         with_status = DesktopRuntime(port=0)

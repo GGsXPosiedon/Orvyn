@@ -14,7 +14,7 @@ import PyInstaller.__main__
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "build" / "windows"
 APP = OUTPUT / "Orvyn"
-NOTICES = ("LICENSE-VOODO.txt", "FRONTEND-NOTICES.txt", "NOTICE-ORVYN.txt")
+NOTICES = ("FRONTEND-NOTICES.txt", "NOTICE-ORVYN.txt")
 
 
 def make_icon(path):
@@ -66,7 +66,7 @@ def build():
         f"--paths={ROOT}", f"--icon={icon}", "--collect-all=webview", "--collect-all=pythonnet",
         "--collect-all=clr_loader", "--hidden-import=pyautogui", "--hidden-import=mss",
         "--hidden-import=PIL.Image", "--hidden-import=pynput", "--hidden-import=pygetwindow",
-        "--hidden-import=voodo.computer", "--hidden-import=desktop_cloud", "--exclude-module=pytest",
+        "--hidden-import=desktop_cloud", "--exclude-module=pytest",
         "--exclude-module=tkinter", "--exclude-module=IPython", "--exclude-module=matplotlib",
     ]
     for name in ("static", "playbooks.json", *NOTICES):

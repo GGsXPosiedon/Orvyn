@@ -3,35 +3,39 @@
     "id": "sound",
     "category": "Sound",
     "terms": [
-      "headphones",
-      "headphone",
-      "speaker",
-      "speakers",
       "audio",
       "sound",
       "volume",
-      "muted",
+      "silent",
       "mute",
+      "muted",
+      "speaker",
+      "speakers",
+      "headphone",
+      "headphones",
+      "headset",
+      "sound output",
+      "no sound",
       "no audio",
       "wrong output"
     ],
-    "source_summary": "Audio is not playing through speakers or headphones.",
-    "prompt": "My sound is coming from the wrong device.",
-    "diagnosis": "Windows may still be sending audio to a different output. Let\u2019s select the device you want to hear and run a quick test.",
+    "source_summary": "Find where Windows is sending audio and try a test tone.",
+    "prompt": "My speakers are plugged in and I can't hear anything.",
+    "diagnosis": "Windows may be playing audio through a different output device. Check the selected device first, then play a test tone.",
     "steps": [
       {
-        "title": "Open Sound settings",
-        "instruction": "In Windows, go to Settings \u2192 System \u2192 Sound.",
+        "title": "Open the Sound page",
+        "instruction": "In Settings, open System and select Sound. Look for the Output section.",
         "target": "Sound"
       },
       {
-        "title": "Choose your output",
-        "instruction": "Under Output, select the speakers or headphones you want to use.",
+        "title": "Select the device you can hear",
+        "instruction": "Choose the speakers or headphones you're using and turn up their output volume a little.",
         "target": "Output"
       },
       {
-        "title": "Play a test sound",
-        "instruction": "Open your selected device and choose Test. Check its volume if you still hear nothing.",
+        "title": "Play a short tone",
+        "instruction": "Open that output's properties and select Test. If the tone plays, check the volume inside the app that was silent.",
         "target": "Test"
       }
     ]
@@ -41,33 +45,34 @@
     "category": "Wi-Fi",
     "terms": [
       "wifi",
-      "wi fi",
       "wi-fi",
-      "network",
+      "wi fi",
+      "wireless",
       "internet",
       "offline wifi",
+      "network",
+      "router",
       "connection",
       "connectivity",
-      "wireless",
       "no internet"
     ],
-    "source_summary": "WiFi is disconnected or showing 'no internet'.",
-    "prompt": "My Wi-Fi says no internet.",
-    "diagnosis": "Check whether Windows is connected to the expected network, then verify that the connection works outside Settings.",
+    "source_summary": "Check whether this PC is connected to the right wireless network.",
+    "prompt": "My Wi-Fi shows connected, but I can't open a website.",
+    "diagnosis": "Check which network Windows joined. If another device on that network also has trouble, the connection problem may be outside this PC.",
     "steps": [
       {
-        "title": "Open Wi-Fi settings",
-        "instruction": "Go to Settings \u2192 Network & internet \u2192 Wi-Fi.",
+        "title": "Check the wireless switch",
+        "instruction": "Open Network & internet in Settings, select Wi-Fi, and confirm the Wi-Fi switch is on.",
         "target": "Wi-Fi"
       },
       {
-        "title": "Check the network",
-        "instruction": "Make sure Wi-Fi is on and select your usual network under Show available networks.",
+        "title": "Check the network name",
+        "instruction": "Select Show available networks. Check that the intended network appears and choose it if Windows joined a different one.",
         "target": "Available networks"
       },
       {
-        "title": "Check the connection",
-        "instruction": "Open a familiar website. If it also fails on another device, check your router or provider.",
+        "title": "Try a fresh connection",
+        "instruction": "Disconnect and reconnect to that network, then try a website. If the problem continues, compare what happens on another device using the same Wi-Fi.",
         "target": "Connection"
       }
     ]
@@ -76,30 +81,34 @@
     "id": "printer",
     "category": "Printer",
     "terms": [
+      "print",
       "printer",
       "printers",
-      "print",
       "printing",
+      "offline",
       "print queue",
-      "spooler"
+      "paper",
+      "scanner",
+      "spooler",
+      "print job"
     ],
-    "source_summary": "Printer is not printing or shows offline.",
-    "prompt": "My printer is showing offline.",
-    "diagnosis": "Check that the printer is reachable and whether a stalled job is blocking the queue.",
+    "source_summary": "Check the selected printer and see whether Windows can send it a page.",
+    "prompt": "I sent a document to the printer and it never came out.",
+    "diagnosis": "Check the queue to see where the job went. A Windows test page can help distinguish a device problem from an issue in one app.",
     "steps": [
       {
-        "title": "Open printer settings",
-        "instruction": "Go to Settings \u2192 Bluetooth & devices \u2192 Printers & scanners.",
+        "title": "Choose the physical printer",
+        "instruction": "In Settings, go to Bluetooth & devices, then Printers & scanners. Select the printer you expect to use.",
         "target": "Printers & scanners"
       },
       {
-        "title": "Check the queue",
-        "instruction": "Select your printer and choose Open print queue to inspect the job status.",
+        "title": "Inspect its queue",
+        "instruction": "Select Open print queue. Read any status for your job and check the printer for a paper, ink, or connection message.",
         "target": "Print queue"
       },
       {
-        "title": "Try one page",
-        "instruction": "After confirming the printer is online, print a test page from Printer properties.",
+        "title": "Send a Windows test page",
+        "instruction": "Return to the printer's settings and select Print test page. If it prints, check that your document app was using this printer.",
         "target": "Test page"
       }
     ]
@@ -109,28 +118,31 @@
     "category": "Bluetooth",
     "terms": [
       "bluetooth",
+      "headset",
+      "earbuds",
       "pair",
       "pairing",
       "wireless mouse",
-      "wireless headphones"
+      "wireless headphones",
+      "wireless keyboard"
     ],
-    "source_summary": "Bluetooth device won't pair or keeps disconnecting.",
-    "prompt": "My Bluetooth mouse won\u2019t pair.",
-    "diagnosis": "Start with the Bluetooth page and check whether your device is discoverable.",
+    "source_summary": "Make a Bluetooth accessory discoverable and pair it with Windows.",
+    "prompt": "Windows can't see my Bluetooth headphones when I try to pair them.",
+    "diagnosis": "Windows can only discover accessories that are available to pair. Check the accessory and then look for it from the Bluetooth settings page.",
     "steps": [
       {
-        "title": "Open Bluetooth settings",
-        "instruction": "Go to Settings \u2192 Bluetooth & devices.",
+        "title": "Check Bluetooth on the PC",
+        "instruction": "Open Bluetooth & devices in Settings and confirm Bluetooth is on.",
         "target": "Bluetooth & devices"
       },
       {
-        "title": "Put the device in pairing mode",
-        "instruction": "Use the device\u2019s pairing button and check that it has enough charge.",
+        "title": "Make the accessory discoverable",
+        "instruction": "Move the accessory closer, check its charge, and use its pairing button or pairing gesture. Look for its pairing indicator.",
         "target": "Pairing mode"
       },
       {
-        "title": "Connect the device",
-        "instruction": "Choose Add device \u2192 Bluetooth and pick your device when it appears.",
+        "title": "Pick the accessory by name",
+        "instruction": "Select Add device, choose Bluetooth, then select your accessory. Confirm the pairing prompt if Windows shows one.",
         "target": "Add device"
       }
     ]
@@ -139,32 +151,36 @@
     "id": "display",
     "category": "Display",
     "terms": [
+      "monitor",
       "display",
       "screen",
+      "resolution",
       "scaling",
       "scale",
-      "resolution",
-      "monitor",
+      "text size",
       "too small",
-      "too big"
+      "too large",
+      "too big",
+      "blurry",
+      "second monitor"
     ],
-    "source_summary": "Display resolution looks wrong or scaling is too small/large.",
-    "prompt": "Everything on my screen looks too small.",
-    "diagnosis": "Check which display Windows is configuring before you adjust its scale.",
+    "source_summary": "Adjust the size of text and apps on the intended monitor.",
+    "prompt": "Everything on my second screen looks too small.",
+    "diagnosis": "Windows keeps a scale setting for each display. Identify the monitor before changing the size of items on it.",
     "steps": [
       {
-        "title": "Open Display settings",
-        "instruction": "Go to Settings \u2192 System \u2192 Display.",
+        "title": "Open the Display page",
+        "instruction": "In Settings, go to System and select Display. The diagram represents the screens Windows detects.",
         "target": "Display"
       },
       {
-        "title": "Check the selected screen",
-        "instruction": "Select the display you want to adjust. Use Identify if you have more than one.",
+        "title": "Match the number to the screen",
+        "instruction": "Select Identify and read the number on the physical screen. Select that number in the diagram.",
         "target": "Identify"
       },
       {
-        "title": "Set the scale",
-        "instruction": "Under Scale & layout, try the recommended Scale setting first.",
+        "title": "Adjust Scale",
+        "instruction": "In Scale & layout, try the recommended Scale option. Keep the recommended display resolution if you only want larger text and apps.",
         "target": "Scale"
       }
     ]
@@ -175,29 +191,33 @@
     "terms": [
       "storage",
       "disk",
-      "space",
       "drive",
+      "space",
+      "disk space",
       "nearly full",
+      "cleanup",
+      "temporary files",
+      "free up space",
       "low disk",
-      "disk space"
+      "low disk space"
     ],
-    "source_summary": "Want to free up disk space \u2014 drive is nearly full.",
-    "prompt": "My PC is running out of storage.",
-    "diagnosis": "The Storage page shows which files and apps are using space. Inspect the categories before choosing what to remove.",
+    "source_summary": "See what is using space and review Windows cleanup suggestions.",
+    "prompt": "Windows says I'm running out of space on my main drive.",
+    "diagnosis": "The Storage page shows where space is going. Review those categories before deciding which files you can remove.",
     "steps": [
       {
-        "title": "Open Storage settings",
-        "instruction": "Go to Settings \u2192 System \u2192 Storage.",
+        "title": "Check available space",
+        "instruction": "In Settings, open System and select Storage. Find the free space shown for your Windows drive.",
         "target": "Storage"
       },
       {
-        "title": "Review the largest categories",
-        "instruction": "Compare Installed apps and Temporary files to find what is using the most space.",
+        "title": "Look at the largest categories",
+        "instruction": "Wait for Windows to finish calculating usage. Open a large category to see what is taking up space.",
         "target": "Storage usage"
       },
       {
         "title": "Review cleanup suggestions",
-        "instruction": "Open Cleanup recommendations and read the selected items before removing any files.",
+        "instruction": "Open Cleanup recommendations. Inspect the proposed files and select only the items you're comfortable removing.",
         "target": "Cleanup recommendations"
       }
     ]

@@ -40,8 +40,6 @@ export function PlaybookLibrary({ playbooks, locked, open }: {
       </article>)}
       {!filtered.length && <p className="gd-empty">No playbooks match that search.</p>}
     </div>
-    <p className="library-credit">Playbooks adapted from <a href="https://github.com/VooDo-AI/VooDo/blob/main/server/db/seed.py"
-      target="_blank" rel="noreferrer">VooDo</a>.</p>
   </div>;
 }
 

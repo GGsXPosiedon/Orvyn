@@ -22,7 +22,7 @@ Keep the companion console running. Its code changes each time it starts. Guide 
 4. Describe a task, such as “Open F1 22” or “Find out why this app crashes,” and choose **Prepare task**, then **Start and share screen** in Device and steps.
 5. Review each proposed app launch, click, keystroke, or settings change and choose **Approve once** or **Deny**. The screenshot marks proposed click locations. Read-only diagnostics run within the consent for that task.
 
-The companion owns the screenshot → plan → approval → action → screenshot loop. The Vercel `/api/control` function supplies one structured next step using the configured Gemini/OpenAI key. No cloud key is copied to Windows. App discovery reads Start-menu registrations and installed Steam game manifests. A Steam game must be installed and discovered; other launchers may require opening the launcher and using its GUI. The native adapter reuses VooDo's mouse/keyboard implementations and DPI handling. Coordinates are normalized and converted to primary-screen pixels; a display-size change invalidates the action. Focus is restored to the observed app before input, so browser approval does not type into the chat.
+The companion owns the screenshot → plan → approval → action → screenshot loop. The Vercel `/api/control` function supplies one structured next step using the configured Gemini/OpenAI key. The cloud key stays on Vercel. App discovery reads Start-menu registrations and installed Steam game manifests. A Steam game must be installed and discovered. Other launchers may require opening the launcher and using its GUI. Orvyn's Windows input driver uses PyAutoGUI for clicks, scrolling, and shortcut keys and pynput for Unicode text. Coordinates are converted to primary-screen pixels. A display-size change invalidates the action. Orvyn checks the target window and restores focus before sending input.
 
 Tools include installed-app launches, window focus and graceful close, clicks, typing, selected keys/hotkeys, scrolling, volume, supported laptop brightness, DNS-cache flush, and fixed diagnostics for crashes, memory, network, disk space, printers, and startup programs. Application-specific fixes depend on visible UI, app permissions, model quality, and approvals. Elevated/UAC windows, terminals, credentials, payments, software installation, security changes, and arbitrary model-generated commands require manual user action.
 
@@ -42,12 +42,11 @@ Screenshots, app/window names, and relevant diagnostics are sent to the configur
 
 The React and TypeScript source is in `frontend`. The adapted dashboard lives at `src/components/ui/glassy-dashboard.tsx`. The shadcn alias `@/components/ui` keeps reusable components in that folder, and `src/styles.css` is the Tailwind stylesheet.
 
-Run these commands from `frontend` to build the web assets.
+Run these commands from the repository root to build the local and hosted web assets and package the Windows companion.
 
 ```powershell
-npm ci
-npm run build
-Copy-Item -Path .\dist\* -Destination ..\static -Recurse -Force
+npm --prefix frontend ci
+py -3 .\packaging\build_site.py
 ```
 
 ## Build Orvyn Desktop
@@ -81,3 +80,7 @@ The endpoint has input limits, timeouts, same-origin browser checks, and best-ef
 ## Deploy the hosted workspace
 
 For a Git-based Vercel deployment, set the project's Root Directory to `hosted`. This directory includes the prebuilt website, Python API functions, and Windows companion download. Set your provider key in the Vercel project's environment variables as described above.
+
+## Copyright and third-party notices
+
+`NOTICE-ORVYN.txt` identifies the Orvyn copyright holders. The web assets include `FRONTEND-NOTICES.txt`. The Windows installer and portable build also include `THIRD-PARTY-DESKTOP.txt` for the bundled Python runtime and dependencies.

@@ -1,4 +1,4 @@
-"""Windows adapter around VooDo's executor. Only validated tools are public."""
+"""Windows observations, approved input, and fixed PC support operations."""
 import base64
 import ctypes
 import hashlib
@@ -13,7 +13,8 @@ import sys
 import time
 from pathlib import Path
 
-from control_contract import INPUT, POINTER, validate_action
+from control_contract import INPUT, validate_action
+from windows_input import WindowsInput
 
 BLOCKED_APP = re.compile(r"powershell|\bpwsh\b|command prompt|\bcmd\b|terminal|regedit|registry editor|"
                          r"scripting|\bwscript\b|\bcscript\b|\bmshta\b|\brundll32\b", re.I)
@@ -34,8 +35,7 @@ class Desktop:
         status = capability()
         if not status["ready"]:
             raise ValueError(status["error"])
-        from voodo import computer
-        self.computer = computer
+        self.input = WindowsInput()
         self.apps = {}
         self.target = None
         self.typed = ""
@@ -145,7 +145,7 @@ class Desktop:
         foreground = ctypes.windll.user32.GetForegroundWindow()
         windows = self.windows()
         window = next((item for item in windows if item["id"] == str(foreground)), None)
-        width, height = self.computer._pyautogui().size()
+        width, height = self.input.size()
         with mss() as capture:
             raw = capture.grab({"left": 0, "top": 0, "width": width, "height": height})
             image = Image.frombytes("RGB", raw.size, raw.rgb)
@@ -159,8 +159,7 @@ class Desktop:
     def execute(self, action, observation):
         action = validate_action(action, self.typed)
         name, args = action["name"], action["args"]
-        pg = self.computer._pyautogui()
-        pg.failSafeCheck()
+        self.input.check_failsafe()
         if name in INPUT:
             window = observation.get("window")
             if not window or time.time() - observation["captured_at"] > 120:
@@ -170,12 +169,12 @@ class Desktop:
                     [target.left, target.top, target.width, target.height] != window["rect"]):
                 raise ValueError("The target window changed. Resume for a fresh observation.")
             self.target = window["id"]
-            if tuple(pg.size()) != (observation["width"], observation["height"]):
+            if self.input.size() != (observation["width"], observation["height"]):
                 raise ValueError("The display changed. Resume to observe it again.")
         if name in {"click", "double_click", "right_click"}:
             x = min(observation["width"] - 1, round(args["x"] * observation["width"] / 1000))
             y = min(observation["height"] - 1, round(args["y"] * observation["height"] / 1000))
-            return getattr(self.computer, name)(x, y)
+            return self.input.point(name, x, y)
         if name == "open_app":
             item = self.apps.get(args["app_id"])
             if item is None:
@@ -203,9 +202,9 @@ class Desktop:
             if len(self.typed) + len(args["text"]) > 2000:
                 raise ValueError("The run's typing limit was reached. Start a new task.")
             self.typed += args["text"]
-            return self.computer.type(args["text"])
+            return self.input.type(args["text"])
         if name in {"key", "hotkey", "scroll", "wait"}:
-            return getattr(self.computer, name)(**args)
+            return getattr(self.input, name)(**args)
         if name == "get_system_info":
             class Memory(ctypes.Structure):
                 _fields_ = [("length", ctypes.c_ulong), ("load", ctypes.c_ulong),

@@ -1,0 +1,3 @@
+Copyright (c) 2026, Shubham Swami, Sarthak Chuarasia
+
+This copyright notice covers the original Orvyn software. See FRONTEND-NOTICES.txt and the desktop distribution's THIRD-PARTY-DESKTOP.txt for bundled dependencies.

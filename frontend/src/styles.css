@@ -238,8 +238,6 @@ body { margin: 0; }
 .playbook-icon svg, .activity-pending > svg { width: 17px; height: 17px; }
 .playbook-row h2 { font-size: 15px; font-weight: 830; }
 .playbook-row p { color: var(--gd-muted); margin-top: 3px; }
-.library-credit { color: var(--gd-muted); font-size: 11px; margin-top: 13px !important; }
-.library-credit a { text-decoration: underline; }
 .activity-pending { margin-bottom: 10px; color: var(--gd-teal); }
 .timeline-row time { color: var(--gd-muted); font-size: 11px; white-space: nowrap; }
 .gd-empty { color: var(--gd-muted); font-size: 13px; padding: 12px 2px; }

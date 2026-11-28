@@ -1,4 +1,4 @@
-"""Local VooDo-style observation / approval / execution loop.
+"""Local observation, approval, and execution loop.
 
 The Windows companion owns run state and cancellation. The browser never
 receives provider keys or gets to replace an already reviewed action.
