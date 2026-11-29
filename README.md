@@ -1,5 +1,13 @@
 # Orvyn
 
+## Workflow demo video
+
+[![Watch the Orvyn workflow demo](docs/media/orvyn-workflow-poster.png)](docs/media/orvyn-workflow-demo.mp4)
+
+**[Watch the workflow video](docs/media/orvyn-workflow-demo.mp4)** · [Captions (SRT)](docs/media/orvyn-workflow-captions.srt)
+
+An animated walkthrough of Guide Mode, Windows companion setup, Control Mode approvals, and checking the results in Device and steps. Click the preview above to open the video.
+
 ## Open Orvyn
 
 Visit [Orvyn on Vercel](https://orvyn-eight.vercel.app/) to open the workspace and use Guide Mode. To let Orvyn perform actions on your Windows PC, connect the Windows companion using the steps below.

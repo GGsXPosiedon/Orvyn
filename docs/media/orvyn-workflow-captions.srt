@@ -1,0 +1,67 @@
+1
+00:00:00,650 --> 00:00:04,742
+Let’s use Orvyn to troubleshoot a Wi-Fi problem on Windows.
+
+2
+00:00:06,950 --> 00:00:10,137
+Start a new session and describe what’s happening.
+
+3
+00:00:10,550 --> 00:00:14,326
+Select Get help to open the matching Wi-Fi playbook.
+
+4
+00:00:14,600 --> 00:00:20,292
+In Guide Mode, follow the highlighted steps and choose Next step as you go.
+
+5
+00:00:20,950 --> 00:00:24,836
+For actions on your PC, choose Connect this PC.
+
+6
+00:00:24,900 --> 00:00:27,626
+Download and extract the Windows companion.
+
+7
+00:00:27,900 --> 00:00:31,958
+Run Setup Orvyn Control once, then run Connect Orvyn.
+
+8
+00:00:32,250 --> 00:00:34,354
+Use the connection code to pair.
+
+9
+00:00:35,950 --> 00:00:39,999
+Switch to Control Mode and describe what you want Orvyn to do.
+
+10
+00:00:40,550 --> 00:00:42,317
+Choose Prepare task.
+
+11
+00:00:42,700 --> 00:00:46,285
+When you’re ready, choose Start and share screen.
+
+12
+00:00:47,950 --> 00:00:51,180
+Orvyn proposes the next action for you to review.
+
+13
+00:00:51,750 --> 00:00:55,439
+If you choose Deny, the task pauses.
+
+14
+00:00:55,550 --> 00:01:00,192
+Choose Resume to get a fresh proposal, or Stop to end the task.
+
+15
+00:01:00,600 --> 00:01:03,947
+Choose Approve once to run just the action you see.
+
+16
+00:01:06,050 --> 00:01:08,930
+Check the result in Device and steps.
+
+17
+00:01:09,350 --> 00:01:12,676
+Then return to Guide Mode for any remaining checks.
