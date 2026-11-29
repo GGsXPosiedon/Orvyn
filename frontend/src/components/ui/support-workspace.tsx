@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowDown, ArrowRight, ArrowUp, AudioLines, Check, ChevronRight, CircleHelp, Image,
-  Laptop, Mic, MousePointer2, Orbit, Pause, Play, ScanLine, Settings2, ShieldCheck, Square, Volume2, X,
+  Laptop, MousePointer2, Orbit, Pause, Play, ScanLine, Settings2, ShieldCheck, Square, X,
 } from "lucide-react";
 import type { SupportController } from "@/hooks/use-support-session";
 import { useReducedMotion, useSlidingSelection } from "@/hooks/use-sliding-selection";
-import { useVoice } from "@/hooks/use-voice";
 import type { Playbook } from "@/lib/support-api";
 
 export function SupportWorkspace({ controller }: { controller: SupportController }) {
@@ -38,41 +37,21 @@ function Conversation({ controller, viewSteps }: { controller: SupportController
   const history = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
-  const submitting = useRef(false);
-  const [draftError, setDraftError] = useState("");
-  const limit = config?.chat ? 4000 : 600;
   const examples = config?.playbooks.filter(item => item.id !== session.item?.id).slice(0, 3) ?? [];
-  const voice = useVoice(config, session.messages, text => {
-    const combined = [draft.trim(), text].filter(Boolean).join(" ");
-    setDraft(combined.slice(0, limit));
-    if (combined.length > limit) {
-      setDraftError(`Your message is longer than ${limit} characters. Shorten it before sending.`);
-      return;
-    }
-    void submit(combined);
-  });
+  const provider = config?.provider === "gemini" ? "Google Gemini" : "OpenAI";
 
   useEffect(() => {
     const log = history.current;
     if (log) log.scrollTop = log.scrollHeight;
   }, [session.messages]);
 
-  async function submit(text: string) {
-    if (submitting.current || locked) return;
-    submitting.current = true;
-    setDraftError("");
-    try {
-      await voice.stop();
-      const submitted = await controller.diagnose(text, cloud);
-      if (submitted) { setDraft(""); setCloud(false); }
-      if (submitted && session.mode === "control") viewSteps();
-      requestAnimationFrame(() => input.current?.focus());
-    } finally { submitting.current = false; }
-  }
-
-  function send(event: FormEvent<HTMLFormElement>) {
+  async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    void submit(draft);
+    const submitted = await controller.diagnose(draft, cloud);
+    if (submitted) setDraft("");
+    if (submitted && session.mode === "control") viewSteps();
+    setCloud(false);
+    requestAnimationFrame(() => input.current?.focus());
   }
 
   return <section className="gd-panel conversation-panel" aria-labelledby="conversation-heading">
@@ -95,12 +74,6 @@ function Conversation({ controller, viewSteps }: { controller: SupportController
         <div className="message-copy">
           <header><strong>{entry.author}</strong>{entry.source && <span>{entry.source}</span>}</header>
           <p>{entry.text}</p>
-          {entry.author === "Orvyn" && voice.outputSupported && <button className="gd-tool message-read" type="button"
-            aria-label={voice.speakingId === entry.id ? "Stop reading reply" : "Read reply aloud with Sarvam"}
-            onClick={() => voice.speakingId === entry.id ? void voice.stop() : void voice.speak(entry.id, entry.text)}>
-            {voice.speakingId === entry.id ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
-            {voice.speakingId === entry.id ? "Stop reading" : "Read aloud"}
-          </button>}
           {entry.controlTask && <button className="gd-secondary control-handoff" type="button" disabled={locked}
             onClick={() => { controller.prepareControlTask(entry.controlTask); viewSteps(); }}>
             {controller.computer.ready ? "Prepare in Control Mode" : "Set up Control Mode for this task"}
@@ -117,41 +90,14 @@ function Conversation({ controller, viewSteps }: { controller: SupportController
         </button>)}
       </div>}
       <label className="sr-only" htmlFor="issue">Describe the issue</label>
-      <textarea id="issue" ref={input} value={draft} onChange={event => { setDraft(event.target.value); setDraftError(""); }}
-        rows={2} maxLength={limit} placeholder="Describe what’s happening on your PC"
+      <textarea id="issue" ref={input} value={draft} onChange={event => setDraft(event.target.value)}
+        rows={2} maxLength={config?.chat ? 4000 : 600} placeholder="Describe what’s happening on your PC"
         onKeyDown={event => {
-          if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !locked && !voice.listening) {
+          if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !locked) {
             event.preventDefault();
             event.currentTarget.form?.requestSubmit();
           }
-        }} disabled={locked || voice.listening} />
-      <div className="voice-controls" aria-label="Voice controls">
-        <button className="gd-tool voice-record" type="button" aria-pressed={voice.listening}
-          disabled={!voice.inputSupported || (locked && !voice.listening)}
-          aria-describedby="voice-hint"
-          onClick={() => {
-            setDraftError("");
-            if (voice.listening) void voice.stop(); else void voice.startListening();
-          }}>
-          {voice.listening ? <Square aria-hidden="true" /> : <Mic aria-hidden="true" />}
-          {voice.listening ? "Cancel recording" : "Voice input"}
-        </button>
-        {voice.listening && <span className="voice-countdown" role="timer"
-          aria-label={voice.hearingSpeech ? "Speech detected" : `${voice.secondsLeft} seconds of silence remaining`}>
-          {voice.phase === "starting" ? "Getting ready…" : voice.phase === "finishing" ? "Finishing…"
-            : voice.hearingSpeech ? "Hearing you…" : `${voice.secondsLeft}s of silence`}
-        </span>}
-        <button className="gd-tool voice-replies" type="button" role="switch" aria-checked={voice.readReplies}
-          disabled={!voice.outputSupported} onClick={voice.toggleReadReplies}>
-          <Volume2 aria-hidden="true" /> Spoken replies
-          <span className="voice-switch-state">{voice.readReplies ? "On" : "Off"}</span>
-        </button>
-      </div>
-      <p className="gd-feedback voice-hint" id="voice-hint" role="status">
-        {!voice.inputSupported ? "Voice input works in Chrome, Edge, and Orvyn Desktop."
-          : voice.listening ? voice.interim || "Listening. Pause for 3 seconds to send automatically."
-          : "Speak, then pause for 3 seconds to send automatically."}
-      </p>
+        }} disabled={locked} />
       <div className="compose-actions">
         <div className="flex flex-wrap gap-1">
           <button className="gd-tool" type="button" disabled={locked} onClick={() => fileInput.current?.click()}>
@@ -168,21 +114,21 @@ function Conversation({ controller, viewSteps }: { controller: SupportController
               <ScanLine aria-hidden="true" /> Capture screen
             </button>}
         </div>
-        <button className="gd-primary send" type="submit" disabled={locked || voice.listening}>{session.mode === "control" ? "Prepare task" : "Get help"} <ArrowUp aria-hidden="true" /></button>
+        <button className="gd-primary send" type="submit" disabled={locked}>{session.mode === "control" ? "Prepare task" : "Get help"} <ArrowUp aria-hidden="true" /></button>
       </div>
       {session.screenshot && <div className="gd-attachment">
         <Image aria-hidden="true" /><span>{session.screenshot.name}</span>
         <button className="gd-tool" type="button" disabled={locked} onClick={controller.removeScreenshot}
           aria-label="Remove screenshot"><X aria-hidden="true" /></button>
       </div>}
-      {session.mode === "control" && <p className="gd-feedback">Prepare your task here, then choose “Start and share screen” in Device and steps.</p>}
+      {session.mode === "control" ? <p className="gd-feedback">Prepare your task here, then choose “Start and share screen” in Device and steps.</p>
+        : config?.chat && <p className="gd-feedback">Messages are sent to {provider}. Screenshots are included only when selected below.</p>}
       {config?.vision && (!config.chat || session.screenshot) && <label className="vision-choice">
         <input type="checkbox" checked={cloud} disabled={locked} onChange={event => setCloud(event.target.checked)} />
         {config.chat ? "Include the attached screenshot in this AI message" : "Send this issue and any attached screenshot to OpenAI for analysis"}
       </label>}
       {operation && <p className="gd-feedback" role="status">{operation}</p>}
       {error && <p className="gd-feedback gd-error" role="alert">{error}</p>}
-      {(voice.error || draftError) && <p className="gd-feedback gd-error" role="alert">{draftError || voice.error}</p>}
     </form>
   </section>;
 }

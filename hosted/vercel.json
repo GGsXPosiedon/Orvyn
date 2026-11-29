@@ -6,7 +6,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' http://127.0.0.1:8765; frame-ancestors 'none'"
+          "value": "default-src 'self'; img-src 'self' blob: data:; connect-src 'self' http://127.0.0.1:8765; frame-ancestors 'none'"
         },
         {
           "key": "X-Content-Type-Options",
@@ -22,7 +22,7 @@
   "functions": {
     "api/*.py": {
       "maxDuration": 60,
-      "includeFiles": "{llm.py,speech.py,playbooks.json,control_planner.py,control_contract.py}"
+      "includeFiles": "{llm.py,playbooks.json,control_planner.py,control_contract.py}"
     }
   },
   "outputDirectory": "public",

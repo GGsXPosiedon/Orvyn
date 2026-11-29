@@ -128,15 +128,6 @@ class SupportServer(ThreadingHTTPServer):
         self.lock = threading.Lock()
         self.control = ControlRunner()
         self.desktop = desktop
-        self.voice = None
-        if desktop and self.windows:
-            from desktop_voice import DesktopVoice
-            self.voice = DesktopVoice()
-
-    def server_close(self):
-        if getattr(self, "voice", None):
-            self.voice.close()
-        super().server_close()
 
     def ai_configuration(self):
         if self.desktop:
@@ -196,7 +187,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
         self.send_header("Content-Security-Policy",
-                         "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; frame-ancestors 'none'")
+                         "default-src 'self'; img-src 'self' blob: data:; frame-ancestors 'none'")
         self.end_headers()
         self.wfile.write(content)
 
@@ -233,15 +224,6 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/chat":
             self.json_reply(200, self.server.ai_configuration())
             return
-        if self.path == "/api/speech":
-            if self.server.desktop:
-                from desktop_cloud import speech_configuration
-                status = speech_configuration()
-            else:
-                from speech import configuration as speech_configuration
-                status = speech_configuration()
-            self.json_reply(200, status)
-            return
         if self.path == "/api/config":
             origin = self.headers.get("Origin")
             if origin and origin != self.server.origin and (
@@ -254,7 +236,6 @@ class Handler(BaseHTTPRequestHandler):
                 "playbooks": PUBLIC_PLAYBOOKS,
                 "windows": self.server.windows,
                 "desktop": self.server.desktop,
-                "nativeVoice": self.server.voice is not None and origin in {None, self.server.origin},
                 "vision": ai["enabled"],
                 "chat": self.server.desktop or ai["enabled"],
                 "chatReady": ai["enabled"],
@@ -303,16 +284,6 @@ class Handler(BaseHTTPRequestHandler):
             self.json_reply(502, {"error": "OpenAI vision did not respond. Try the local playbook search."})
 
     def dispatch(self, body):
-        if self.path.startswith("/api/voice/"):
-            if not self.server.voice or self.headers.get("Origin") != self.server.origin:
-                raise ValueError("Native speech is only available inside Orvyn Desktop.")
-            if self.path == "/api/voice/listen":
-                return self.server.voice.start(language=body.get("language", ""))
-            if self.path == "/api/voice/status":
-                return self.server.voice.status(body.get("id"))
-            if self.path == "/api/voice/stop":
-                return self.server.voice.stop(body.get("id"))
-            raise ValueError("Unknown voice action.")
         if self.path.startswith("/api/control/"):
             if not self.server.windows:
                 raise ValueError("Connect a Windows companion with computer control enabled.")
@@ -327,12 +298,6 @@ class Handler(BaseHTTPRequestHandler):
                 from desktop_cloud import chat as cloud_chat
                 return cloud_chat(body)
             return chat(body)
-        if self.path == "/api/speech":
-            if self.server.desktop:
-                from desktop_cloud import speech
-                return speech(body)
-            from speech import synthesize
-            return synthesize(body)
         if self.path == "/api/diagnose":
             text = body.get("text", "")
             if not isinstance(text, str) or len(text) > 600:

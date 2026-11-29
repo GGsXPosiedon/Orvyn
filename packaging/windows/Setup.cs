@@ -11,7 +11,7 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Orvyn Setup")]
 [assembly: AssemblyProduct("Orvyn")]
-[assembly: AssemblyVersion("0.3.0.0")]
+[assembly: AssemblyVersion("0.2.0.0")]
 internal static class Setup {
     const string RegistryPath = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\OrvynDesktop";
     static readonly string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Orvyn");
@@ -87,7 +87,7 @@ internal static class Setup {
             CreateLink(Path.Combine(MenuDir, "Uninstall Orvyn.lnk"), "Uninstall Orvyn.exe");
             using (RegistryKey key = Registry.CurrentUser.CreateSubKey(RegistryPath)) {
                 key.SetValue("DisplayName", "Orvyn Desktop");
-                key.SetValue("DisplayVersion", "0.3.0");
+                key.SetValue("DisplayVersion", "0.2.0");
                 key.SetValue("Publisher", "Orvyn");
                 key.SetValue("InstallLocation", InstallDir);
                 key.SetValue("DisplayIcon", Path.Combine(InstallDir, "Orvyn.exe"));

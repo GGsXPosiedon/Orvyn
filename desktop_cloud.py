@@ -56,35 +56,3 @@ def chat(body):
             raise ChatError(504, "Couldn’t reach Orvyn. Check your internet connection and try again.") from exc
         except (ValueError, UnicodeError) as exc:
             raise ChatError(502, "Orvyn returned an incomplete reply. Try again.") from exc
-
-
-def speech_configuration():
-    try:
-        with urlopen(ORIGIN + "/api/speech", timeout=8) as response:
-            data = json.loads(response.read(10000))
-        return {"enabled": data.get("enabled") is True, "provider": "sarvam"}
-    except (OSError, URLError, ValueError, AttributeError):
-        return {"enabled": False, "provider": "sarvam"}
-
-
-def speech(body):
-    if not isinstance(body, dict) or not isinstance(body.get("text"), str) or not 1 <= len(body["text"].strip()) <= 2500:
-        raise ChatError(400, "Read aloud accepts 1 to 2,500 characters per audio segment.")
-    request = Request(ORIGIN + "/api/speech", data=json.dumps({"text": body["text"]}).encode("utf-8"),
-                      headers={"Content-Type": "application/json", "Origin": ORIGIN})
-    try:
-        with urlopen(request, timeout=50) as response:
-            raw = response.read(8_000_001)
-        if len(raw) > 8_000_000:
-            raise ValueError("Audio response too large")
-        data = json.loads(raw)
-        if not isinstance(data, dict) or not isinstance(data.get("audio"), str) or data.get("contentType") != "audio/mpeg":
-            raise ValueError("Invalid audio response")
-        return data
-    except HTTPError as exc:
-        raise ChatError(exc.code if exc.code in {429, 503, 504} else 502,
-                        "Sarvam voice is unavailable. Check the hosted voice configuration and try again.") from exc
-    except (URLError, OSError, TimeoutError) as exc:
-        raise ChatError(504, "Could not reach Orvyn’s Sarvam voice service. Try again.") from exc
-    except (ValueError, UnicodeError) as exc:
-        raise ChatError(502, "Orvyn returned incomplete audio. Try again.") from exc

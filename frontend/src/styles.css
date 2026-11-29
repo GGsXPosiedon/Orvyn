@@ -123,13 +123,6 @@ body { margin: 0; }
 }
 .gd-tool:not(:disabled):hover { color: var(--gd-ink); background: var(--gd-inner); }
 .gd-tool svg { width: 15px; height: 15px; }
-.voice-controls { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin-top: 6px; }
-.voice-controls .gd-tool, .message-read { min-height: 44px; font-size: 12px; }
-.voice-record[aria-pressed="true"], .voice-replies[aria-checked="true"] { color: var(--gd-ink); background: var(--gd-inner); }
-.voice-countdown { color: var(--gd-ink); font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums; }
-.voice-switch-state { font-size: 11px; font-weight: 850; }
-.voice-hint { margin-top: 2px; min-height: 1.5em; overflow-wrap: anywhere; }
-.message-read { margin-top: 4px; padding-inline: 0; }
 .gd-primary.send { margin-left: auto; white-space: nowrap; min-height: 37px; }
 .gd-attachment { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 12px; margin-top: 5px; }
 .gd-attachment > svg { width: 15px; height: 15px; }
