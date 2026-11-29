@@ -13,7 +13,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 FRONTEND = ROOT / "frontend"
 HOSTED = ROOT / "hosted"
-SHARED = ("llm.py", "control_contract.py", "control_planner.py", "playbooks.json")
+SHARED = ("llm.py", "speech.py", "control_contract.py", "control_planner.py", "playbooks.json")
 COMPANION = (
     *SHARED, "orvyn.py", "control_runner.py", "desktop.py", "windows_input.py",
     "control-requirements.txt", "Connect Orvyn.cmd", "Launch Orvyn.cmd", "Setup Orvyn Control.cmd",

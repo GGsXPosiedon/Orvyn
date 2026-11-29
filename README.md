@@ -61,6 +61,20 @@ py -3.12 -m venv .desktop-venv
 
 The installer and portable archive are written to `build/windows/`.
 
+## Voice input and Sarvam voice output
+
+Choose **Voice input** and speak. Recording continues while speech is detected. A visible **3-second silence countdown** starts when the microphone is ready and resets whenever you speak. After three seconds without speech, the recognized text automatically sends in Guide Mode or prepares the task in Control Mode. It does not start computer control. **Cancel recording** discards that recording. Empty, denied, or failed recordings never submit a message.
+
+The website uses speech recognition in supported Chrome/Edge browsers over HTTPS (localhost also works). Audio may be processed by the browser's recognition provider. Orvyn Desktop uses the installed Windows speech recognition engine and default microphone; install a Windows speech language and allow desktop microphone access in Windows Settings if needed.
+
+Turn on **Spoken replies** to hear new replies automatically, or choose **Read aloud** on an individual reply. Output uses **Sarvam only**, with no browser or Windows text-to-speech fallback. **Stop reading**, recording another message, leaving the page, or starting a new session cancels playback.
+
+Set `SARVAM_API_KEY` as a secret in the Orvyn Vercel project's Production environment and redeploy. The packaged desktop app relays voice output through the hosted `/api/speech` endpoint, so the key is never bundled in the executable or frontend. Local server development reads the same variable from the server process environment.
+
+The defaults are `SARVAM_TTS_MODEL=bulbul:v4-flash`, `SARVAM_TTS_SPEAKER=simran_en_customer`, and `SARVAM_TTS_LANGUAGE=en-IN`. Optional overrides must select a matching Sarvam model and speaker. Replies are split into segments within Sarvam's 2,500-character limit and played as MP3 audio. See the [Sarvam REST documentation](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api). Spoken reply text is sent to Sarvam only when read aloud is requested or Spoken replies is enabled.
+
+Verify the speech backend with `py -3.12 -m unittest discover -s tests -v`. Browser regression checks are in `frontend/tests/voice.browser.mjs`.
+
 ## Conversational AI chat
 
 Guide Mode sends messages to its own `/api/chat` Python Function. It supports general troubleshooting, conversation history, and optional screenshots. Computer actions use the separate, explicitly started Control Mode described above.

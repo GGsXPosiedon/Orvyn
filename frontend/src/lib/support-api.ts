@@ -13,6 +13,7 @@ export interface Playbook {
 
 export interface Config {
   desktop?: boolean;
+  nativeVoice?: boolean;
   token: string;
   playbooks: Playbook[];
   windows: boolean;
