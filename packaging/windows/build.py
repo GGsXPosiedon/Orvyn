@@ -68,8 +68,9 @@ def build():
         "--hidden-import=PIL.Image", "--hidden-import=pynput", "--hidden-import=pygetwindow",
         "--hidden-import=desktop_cloud", "--exclude-module=pytest",
         "--exclude-module=tkinter", "--exclude-module=IPython", "--exclude-module=matplotlib",
+        "--exclude-module=sitecustomize", "--exclude-module=usercustomize",
     ]
-    for name in ("static", "playbooks.json", *NOTICES):
+    for name in ("static", "playbooks.json", "desktop_voice.ps1", *NOTICES):
         source = ROOT / name
         target = name if source.is_dir() else "."
         options.extend(["--add-data", f"{source}{os.pathsep}{target}"])

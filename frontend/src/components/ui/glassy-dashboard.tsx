@@ -2,7 +2,7 @@ import {
   useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore,
   type MouseEvent,
 } from "react";
-import { Activity, ArrowUpRight, BookOpen, ChevronDown, ChevronRight, Headset, Laptop, Moon, Orbit, Plus, Search, Sun, X } from "lucide-react";
+import { Activity, BookOpen, ChevronDown, ChevronRight, Headset, Laptop, Moon, Orbit, Plus, Search, Sun, X } from "lucide-react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import studioPhoto from "@/assets/studio.jpg";
@@ -282,9 +282,6 @@ export default function GlassyDashboard() {
         <Dock active={view} select={selectView} />
       </div>
       <footer className="gd-footer"><span><i className="local-dot" aria-hidden="true" /> {config?.desktop ? "Orvyn Desktop · This PC is ready" : config?.windows ? "Windows companion connected" : import.meta.env.VITE_ORVYN_DEMO === "1" ? "Online workspace" : "Local workspace"}</span>
-        <a href="https://unsplash.com/photos/e0oJLc5FYsg" target="_blank" rel="noreferrer">
-          Photo by GoodLifeConstruction <ArrowUpRight aria-hidden="true" />
-        </a>
       </footer>
     </div>
     <PlaybookSearch open={search} close={closeSearch} locked={locked}

@@ -10,7 +10,7 @@ import threading
 from orvyn import SupportServer
 from windows_input import configure_dpi
 
-APP_VERSION = "0.2.0"
+APP_VERSION = "0.3.0"
 
 
 class DesktopRuntime:
